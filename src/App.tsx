@@ -35,8 +35,10 @@ function PaymentForm() {
       } else {
         setMessage('Payment failed: ' + data.error)
       }
-    } catch (error) {
-      setMessage('Error: ' + error.message)
+    } catch (error: unknown) {
+      const messageText =
+        error instanceof Error ? error.message : 'An unexpected error occurred'
+      setMessage('Error: ' + messageText)
     }
 
     setLoading(false)
