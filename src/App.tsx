@@ -18,7 +18,7 @@ function PaymentForm() {
 
     try {
       // Call your Railway backend
-      const res = await fetch('https://your-railway-backend-url/api/pay', {
+      const res = await fetch('https://paypilot-backend1-production.up.railway.app/api/pay', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
